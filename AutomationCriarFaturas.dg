@@ -1,0 +1,27 @@
+void automation.CriarFaturas(String IdProposta)
+{
+	Propostas = zoho.crm.getRecordById("Quotes",IdProposta);
+	IdClienteProposta = Propostas.get("Account_Name").get("id");
+	IdProposta = Propostas.get("id");
+	Tiponegocio = Propostas.get("Produto_de_Interesse");
+	QtdDeFaturas = Propostas.get("QtdDeFaturas");
+	PropostaNr = Propostas.get("Proposta_NR");
+	listaIteracao = "".leftPad(QtdDeFaturas).toList("");
+	contador = 1;
+	for each item in listaIteracao
+    {
+		Mapa = map();
+		Mapa.put("Layout",6096395000217421001);
+		Mapa.put("Account_Name",IdClienteProposta);
+		Mapa.put("Name", 'PREV - MULTIPET - PROP.'+ PropostaNr + ' - ' + contador + '/' +  QtdDeFaturas + ' PMT');
+		Mapa.put("Proposta",IdProposta);
+		Mapa.put("Status",'Não Recebido');
+		Mapa.put("Uma_Previs_o",True);
+		Mapa.put("Suspender_Notifica_es",True);
+		Mapa.put("Tipo_de_Neg_cio",Tiponegocio);
+		Mapa.put("Vencimento",zoho.currentdate);
+		IdFatura = zoho.crm.createRecord("Faturas",Mapa);
+		info IdFatura;
+		contador = contador + 1;
+	}
+	}

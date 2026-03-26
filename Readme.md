@@ -1,0 +1,1 @@
+Automação do ZohoDeluge que cria faturas de acordo com a quantidade contida no campo 'QtdDeFaturas'.
